@@ -1,0 +1,24 @@
+game_id: tekken7
+title: TEKKEN 7
+version: version-independent (dynamic pattern & vtable scanning)
+install_dir: <TEKKEN 7 Install Dir>
+executable: <TEKKEN 7 Install Dir>\TekkenGame\Binaries\Win64\TekkenGame-Win64-Shipping.exe
+engine: unreal
+engine_version: UE4 (TekkenGame-Win64-Shipping)
+runtime: Windows x64 DirectX 11
+asset_formats:
+- .pak (pakchunk0..2-WindowsNoEditor.pak)
+- ~mods loose/pak overrides
+- Tekken moveset memory structs (.json + animation data via TekkenMovesetExtractor)
+modding_framework: T7Hook + TekkenMovesetExtractor
+modification_interfaces:
+- T7Hook DX11 ImGui DLL hook (in-game overlay, freecam, game speed/pause, HUD toggle)
+- TekkenMovesetExtractor Win32 process memory read/write (moveset export/import/edit)
+- TekkenGame\Content\Paks\~mods (UE4 pak mod loading)
+toolchain_dependencies:
+- python (with pywin32, pyperclip for TekkenMovesetExtractor)
+- c++ compiler / Windows SDK (MSVC or MinGW-w64 for T7Hook DLL)
+known_limitations:
+- TekkenGame-Win64-Shipping.exe builds can differ in FileVersion/RVA layout; dynamic pattern/vtable scanning is used instead of hardcoded Steam checks.
+- MSVC / msbuild is not currently installed; T7Hook uses T7Hook.sln/.vcxproj (needs MSVC Build Tools or CMake/MinGW port).
+- TekkenMovesetExtractor targets Python 3.6.5 + pywin32 and uses patch-specific offsets.

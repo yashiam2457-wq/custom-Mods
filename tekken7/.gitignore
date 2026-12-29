@@ -1,0 +1,30 @@
+# Build artifacts & compiled binaries (publish binaries via GitHub Releases instead)
+source/build_t7hook/
+*.asi
+*.dll
+*.dll.disabled
+*.dll.a
+*.lib
+*.obj
+*.o
+*.a
+*.exe
+
+# Extracted game assets & user runtime files (NEVER commit .t7a or extracted game data)
+T7Hook_Movesets/
+*.t7a
+t7hook_user.ini
+imgui.ini
+plugin_log.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

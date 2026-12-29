@@ -1,0 +1,7 @@
+name: tekken7_t7hook_movesets
+engine: unreal
+supported_domains:
+  - movesets
+  - behaviour
+  - animations
+description: Tekken 7 adapter integrating custom-built T7Hook (Photo Mode + In-Game Moveset Studio) and TekkenMovesetExtractor.
